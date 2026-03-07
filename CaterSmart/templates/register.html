@@ -1,102 +1,272 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CaterSmart - Register</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f2f2f2;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaterSmart Register</title>
 
-        .register-container {
-            background: #fff;
-            padding: 40px 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            width: 350px;
-        }
+<style>
 
-        h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 30px;
-        }
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
-        input, select {
-            width: 100%;
-            padding: 12px;
-            margin: 8px 0 20px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-        }
+body{
+font-family:"Segoe UI",Roboto,sans-serif;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f7fb;
+overflow:hidden;
+}
 
-        input:focus, select:focus {
-            border-color: #007BFF;
-            outline: none;
-        }
+/* BACKGROUND SHAPES */
 
-        button {
-            width: 100%;
-            background-color: #007BFF;
-            color: white;
-            padding: 14px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            cursor: pointer;
-        }
+body::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background:#ff9966;
+border-radius:50%;
+top:-120px;
+left:-120px;
+opacity:0.25;
+}
 
-        button:hover {
-            background-color: #0056b3;
-        }
+body::after{
+content:"";
+position:absolute;
+width:450px;
+height:450px;
+background:#ff7e5f;
+border-radius:50%;
+bottom:-120px;
+right:-120px;
+opacity:0.25;
+}
 
-        .message {
-            text-align: center;
-            color: red;
-            margin-bottom: 10px;
-        }
+/* CONTAINER */
 
-        .success {
-            color: green;
-        }
-    </style>
+.container{
+width:950px;
+background:white;
+border-radius:14px;
+box-shadow:0 20px 50px rgba(0,0,0,0.1);
+padding:40px 50px;
+z-index:1;
+}
+
+/* HEADER */
+
+.header{
+margin-bottom:25px;
+}
+
+.header h1{
+font-size:28px;
+color:#333;
+margin-bottom:5px;
+}
+
+.header p{
+color:#666;
+font-size:14px;
+}
+
+/* FORM GRID */
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:18px;
+}
+
+/* INPUT */
+
+.input-group{
+position:relative;
+}
+
+.input{
+width:100%;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+font-size:14px;
+transition:0.3s;
+}
+
+.input:focus{
+outline:none;
+border-color:#ff7e5f;
+box-shadow:0 0 5px rgba(255,126,95,0.4);
+}
+
+/* FULL WIDTH */
+
+.full{
+grid-column:span 2;
+}
+
+/* PASSWORD ICON */
+
+.eye{
+position:absolute;
+right:12px;
+top:12px;
+cursor:pointer;
+}
+
+/* BUTTON */
+
+.btn{
+width:100%;
+padding:13px;
+background:#ff7e5f;
+border:none;
+border-radius:8px;
+color:white;
+font-weight:600;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#ff9966;
+}
+
+/* MESSAGE */
+
+.message{
+text-align:center;
+color:#e11d48;
+margin-bottom:10px;
+font-size:14px;
+}
+
+/* LOGIN LINK */
+
+.link{
+text-align:center;
+margin-top:18px;
+font-size:14px;
+}
+
+.link a{
+color:#ff7e5f;
+font-weight:600;
+text-decoration:none;
+}
+
+.link a:hover{
+text-decoration:underline;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+.container{
+width:90%;
+padding:30px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+.full{
+grid-column:span 1;
+}
+
+}
+
+</style>
 </head>
+
 <body>
-    <div class="register-container">
-        <h2>CaterSmart Registration</h2>
 
-        {% if messages %}
-            {% for message in messages %}
-                <p class="message {% if message.tags %}{{ message.tags }}{% endif %}">{{ message }}</p>
-            {% endfor %}
-        {% endif %}
+<div class="container">
 
-        <form method="POST">
-            {% csrf_token %}
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="email" name="email" placeholder="Email" pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}" title="Please enter a valid email address" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <input type="address" name="address" placeholder="Address" required>
+<div class="header">
+<h1>Create your CaterSmart Account</h1>
+<p>Register to start managing catering services easily.</p>
+</div>
 
-            <select name="role" required>
-                <option value="">Select Role</option>
-                {% comment %} <option value="admin">Admin</option> {% endcomment %}
-                <option value="staff">Staff</option>
-                <option value="customer">Customer</option>
-                <option value="supplier">Supplier</option>
-            </select>
-            <input type="text" name="phone" placeholder="Phone Number" required>
+{% if messages %}
+{% for message in messages %}
+<p class="message {{ message.tags }}">{{ message }}</p>
+{% endfor %}
+{% endif %}
 
-            <button type="submit">Register</button>
-        </form>
-    </div>
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="form-grid">
+
+<div class="input-group">
+<input type="text" name="username" class="input" placeholder="Username" required>
+</div>
+
+<div class="input-group">
+<input type="email" name="email" class="input" placeholder="Email" required>
+</div>
+
+<div class="input-group">
+<input type="password" name="password" id="password" class="input" placeholder="Password" required>
+<span class="eye" onclick="togglePassword()">👁</span>
+</div>
+
+<div class="input-group">
+<input type="text" name="phone" class="input" placeholder="Phone Number" required>
+</div>
+
+<div class="input-group full">
+<input type="text" name="address" class="input" placeholder="Address" required>
+</div>
+
+<div class="input-group full">
+<select name="role" class="input" required>
+<option value="">Select Role</option>
+<option value="staff">Staff</option>
+<option value="customer">Customer</option>
+<option value="supplier">Supplier</option>
+</select>
+</div>
+
+<div class="input-group full">
+<button class="btn" type="submit">Register</button>
+</div>
+
+</div>
+
+</form>
+
+<div class="link">
+<p>Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+let pass=document.getElementById("password");
+
+if(pass.type==="password"){
+pass.type="text";
+}else{
+pass.type="password";
+}
+}
+
+</script>
+
 </body>
 </html>

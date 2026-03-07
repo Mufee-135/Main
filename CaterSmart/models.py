@@ -341,13 +341,13 @@ class Report(models.Model):
         ('Feedback', 'Feedback Report'),
     ]
 
-    admin = models.ForeignKey(Profile, on_delete=models.CASCADE, limit_choices_to={'role': 'admin'})
+    creator = models.ForeignKey(Profile, on_delete=models.CASCADE)
     report_type = models.CharField(max_length=50, choices=REPORT_TYPES)
     generated_on = models.DateTimeField(auto_now_add=True)
     details = models.TextField()
 
     def __str__(self):
-        return f"{self.report_type} by {self.admin.user.username}"
+        return f"{self.report_type} by {self.creator.user.username}"
 
 class Booking(models.Model):
     STATUS_CHOICES = [

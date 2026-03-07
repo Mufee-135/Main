@@ -983,7 +983,9 @@ def create_report(request):
     if request.method == "POST":
         form = ReportForm(request.POST)
         if form.is_valid():
-            form.save()
+            report = form.save(commit=False)
+            report.creator = request.user.profile
+            report.save()
             messages.success(request, "Report generated.")
             return redirect("report_generation")
     else:
@@ -1508,3 +1510,68 @@ def report_generation(request):
     buffer.seek(0)
 
     return HttpResponse(buffer, content_type='application/pdf')
+
+
+from django.shortcuts import render, redirect
+from django.contrib.auth.models import User
+from django.contrib import messages
+from django.core.mail import send_mail
+from django.conf import settings
+import uuid
+
+# Temporary storage for tokens (demo purpose)
+reset_tokens = {}
+
+def forgot_password(request):
+
+    reset_link = None
+
+    if request.method == "POST":
+
+        email = request.POST.get("email")
+
+        try:
+            user = User.objects.get(email=email)
+
+            token = str(uuid.uuid4())
+            reset_tokens[token] = user.id
+
+            reset_link = f"http://127.0.0.1:8000/reset-password/{user.id}/{token}/"
+
+            # Email will print in terminal
+            send_mail(
+                "CaterSmart Password Reset",
+                f"Click the link to reset your password:\n{reset_link}",
+                settings.DEFAULT_FROM_EMAIL,
+                [email],
+                fail_silently=True
+            )
+
+            messages.success(request,"Reset link generated (check terminal)")
+
+        except User.DoesNotExist:
+            messages.error(request,"Email not found")
+
+    return render(request,"forgot_password.html",{"reset_link":reset_link})
+
+
+def reset_password(request,uid,token):
+
+    if token not in reset_tokens:
+        messages.error(request,"Invalid or expired link")
+        return redirect("login")
+
+    if request.method == "POST":
+
+        password = request.POST.get("password")
+
+        user = User.objects.get(id=uid)
+        user.set_password(password)
+        user.save()
+
+        del reset_tokens[token]
+
+        messages.success(request,"Password updated successfully")
+        return redirect("login")
+
+    return render(request,"reset_password.html")

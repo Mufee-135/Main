@@ -2,7 +2,13 @@
 {% block content %}
 
 <div class="card">
-    <h3>Generated Reports</h3>
+    <h3>Reports</h3>
+
+    <h4>Generate Performance Report</h4>
+    <p>Click the button below to generate a comprehensive PDF report of your supplier performance, including inventory metrics, stock request analytics, and operational insights.</p>
+    <a href="{% url 'supplier_report_generation' %}" class="btn" target="_blank">Generate Supplier Report</a>
+
+    <h4>Generated Reports</h4>
 
     <table width="100%" border="1" cellpadding="10">
         <tr>
@@ -16,7 +22,7 @@
         <tr>
             <td>{{ r.id }}</td>
             <td>{{ r.get_report_type_display }}</td>
-            <td>{{ r.admin.user.username }}</td>
+            <td>{{ r.creator.user.username }} ({{ r.creator.get_role_display }})</td>
             <td>{{ r.generated_on }}</td>
         </tr>
         {% empty %}

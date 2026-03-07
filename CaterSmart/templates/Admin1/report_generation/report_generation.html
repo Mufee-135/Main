@@ -6,13 +6,14 @@
 
 <table>
 <tr>
-    <th>ID</th><th>Report Name</th><th>Created</th>
+    <th>ID</th><th>Report Type</th><th>Created By</th><th>Created</th>
 </tr>
 
 {% for r in reports %}
 <tr>
     <td>{{ r.id }}</td>
     <td>{{ r.report_type }}</td>
+    <td>{{ r.creator.user.username }} ({{ r.creator.get_role_display }})</td>
     <td>{{ r.generated_on }}</td>
 </tr>
 {% endfor %}

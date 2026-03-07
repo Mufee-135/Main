@@ -218,7 +218,7 @@ class ProfileForm(forms.ModelForm):
 class ReportForm(forms.ModelForm):
     class Meta:
         model = Report
-        fields = ['admin', 'report_type', 'details']
+        fields = ['report_type', 'details']
 
 class NotificationForm(forms.ModelForm):
     class Meta:

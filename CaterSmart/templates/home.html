@@ -2,130 +2,323 @@
 
 <style>
 
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+font-family:"Playfair Display","Segoe UI",serif;
+}
+
 body{
-    margin:0;
-    font-family:"Segoe UI",Roboto,sans-serif;
-    background:#f6f8fb;
+background:#f8f5f1;
+color:#2b2b2b;
+}
+
+/* CONTAINER */
+
+.container{
+max-width:1100px;
+margin:auto;
+padding:0 18px;
 }
 
 /* NAVBAR */
 
 .navbar{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:15px 80px;
-    background:white;
-    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+position:absolute;
+top:0;
+left:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 50px;
+background:transparent;
+z-index:10;
 }
+
+/* LOGO */
 
 .logo{
-    font-size:24px;
-    font-weight:700;
-    color:#2563eb;
+display:flex;
+align-items:center;
+font-size:24px;
+font-weight:700;
+color:white;
+letter-spacing:1px;
 }
 
+.logo svg{
+margin-right:8px;
+}
+
+/* NAV LINKS */
+
 .nav-links a{
-    margin-left:20px;
-    text-decoration:none;
-    color:#444;
-    font-weight:500;
+margin-left:24px;
+text-decoration:none;
+color:white;
+font-weight:500;
+font-size:14px;
+position:relative;
+}
+
+.nav-links a::after{
+content:"";
+width:0;
+height:2px;
+background:#c9a66b;
+position:absolute;
+left:0;
+bottom:-4px;
+transition:0.3s;
+}
+
+.nav-links a:hover::after{
+width:100%;
 }
 
 .nav-btn{
-    padding:8px 18px;
-    border-radius:6px;
-    background:#2563eb;
-    color:white !important;
+padding:8px 16px;
+background:#c9a66b;
+border-radius:3px;
+color:#4a1a1a !important;
+font-weight:600;
 }
 
 /* HERO */
 
 .hero{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-    padding:120px 20px 80px 20px;
+height:420px;
+background:
+linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+url("https://images.unsplash.com/photo-1543353071-087092ec393a?q=80&w=1600");
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+padding:20px;
 }
 
 .hero h1{
-    font-size:46px;
-    color:#1f2937;
-    margin-bottom:10px;
+font-size:42px;
+margin-bottom:10px;
+font-weight:600;
 }
 
 .hero p{
-    font-size:18px;
-    color:#6b7280;
-    max-width:650px;
+font-size:16px;
+max-width:540px;
+margin:auto;
+opacity:0.9;
 }
 
 /* BUTTONS */
 
 .hero-buttons{
-    margin-top:30px;
+margin-top:16px;
 }
 
 .btn{
-    padding:12px 28px;
-    border-radius:8px;
-    text-decoration:none;
-    font-weight:600;
-    margin:10px;
-    display:inline-block;
-    transition:0.3s;
+padding:10px 26px;
+border-radius:3px;
+text-decoration:none;
+font-weight:600;
+margin:6px;
+display:inline-block;
+letter-spacing:0.4px;
+font-size:14px;
 }
 
 .btn-primary{
-    background:#2563eb;
-    color:white;
-}
-
-.btn-primary:hover{
-    background:#1e4fd6;
+background:#c9a66b;
+color:#4a1a1a;
 }
 
 .btn-outline{
-    border:2px solid #2563eb;
-    color:#2563eb;
+border:2px solid white;
+color:white;
 }
 
-.btn-outline:hover{
-    background:#2563eb;
-    color:white;
+/* DIVIDER */
+
+.divider{
+display:flex;
+align-items:center;
+justify-content:center;
+margin:30px auto;
+width:180px;
+}
+
+.divider span{
+flex:1;
+height:1px;
+background:#d8c4a0;
+}
+
+.divider::after{
+content:"◆";
+color:#c9a66b;
+margin:0 12px;
+font-size:12px;
 }
 
 /* FEATURES */
 
 .features{
-    display:flex;
-    justify-content:center;
-    gap:30px;
-    padding:60px 80px;
+padding:45px 0;
+text-align:center;
+}
+
+.features h2{
+font-size:28px;
+margin-bottom:26px;
+color:#6b1e1e;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:22px;
 }
 
 .feature-card{
-    background:white;
-    padding:30px;
-    border-radius:12px;
-    width:260px;
-    text-align:center;
-    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+background:white;
+padding:26px;
+border-radius:4px;
+border:1px solid #eee;
+transition:.25s;
+}
+
+.feature-card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 22px rgba(0,0,0,0.07);
 }
 
 .feature-card h3{
-    margin-bottom:10px;
+margin-bottom:6px;
+font-size:18px;
+color:#6b1e1e;
+}
+
+.feature-card p{
+font-size:14px;
+}
+
+/* CTA */
+
+.cta{
+padding:50px 0;
+text-align:center;
+background:#f3ede6;
+color:#6b1e1e;
+border-top:1px solid #e6dccd;
+border-bottom:1px solid #e6dccd;
+}
+
+.cta h2{
+font-size:30px;
+margin-bottom:14px;
+}
+
+.cta a{
+background:#6b1e1e;
+color:white;
+padding:10px 26px;
+border-radius:3px;
+text-decoration:none;
+font-weight:600;
+letter-spacing:.4px;
+transition:.3s;
+font-size:14px;
+}
+
+.cta a:hover{
+background:#4e1313;
 }
 
 /* FOOTER */
 
 .footer{
-    text-align:center;
-    padding:20px;
-    color:#777;
-    margin-top:40px;
+background:white;
+border-top:1px solid #eee;
+margin-top:auto;
+}
+
+.footer-container{
+max-width:1100px;
+margin:auto;
+padding:30px 20px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.footer h3{
+color:#6b1e1e;
+margin-bottom:10px;
+font-size:18px;
+}
+
+.footer p,
+.footer a{
+font-size:15px;
+color:#555;
+text-decoration:none;
+line-height:1.6;
+}
+
+.footer a:hover{
+color:#6b1e1e;
+}
+
+.footer-bottom{
+text-align:center;
+padding:12px;
+border-top:1px solid #eee;
+font-size:14px;
+color:#777;
+}
+
+/* RESPONSIVE */
+
+@media (max-width:1000px){
+
+.hero h1{
+font-size:34px;
+}
+
+.feature-grid{
+grid-template-columns:1fr 1fr;
+}
+
+}
+
+@media (max-width:700px){
+
+.navbar{
+padding:16px 18px;
+}
+
+.hero{
+height:380px;
+}
+
+.hero h1{
+font-size:26px;
+}
+
+.hero p{
+font-size:14px;
+}
+
+.feature-grid{
+grid-template-columns:1fr;
+}
+
 }
 
 </style>
@@ -135,13 +328,23 @@ body{
 
 <div class="navbar">
 
-    <div class="logo">CaterSmart</div>
+<div class="logo">
 
-    <div class="nav-links">
-        <a href="#">Home</a>
-        <a href="#">Features</a>
-        <a href="{% url 'login' %}" class="nav-btn">Login</a>
-    </div>
+<svg width="38" height="38" viewBox="0 0 64 64">
+<ellipse cx="32" cy="42" rx="20" ry="6" fill="#c9a66b"/>
+<path d="M14 42c0-12 9-20 18-20s18 8 18 20H14z" fill="#ffffff"/>
+<circle cx="32" cy="20" r="4" fill="#c9a66b"/>
+</svg>
+
+<span>CaterSmart</span>
+
+</div>
+
+<div class="nav-links">
+<a href="{% url 'home' %}">Home</a>
+<a href="#">Features</a>
+<a href="{% url 'login' %}" class="nav-btn">Login</a>
+</div>
 
 </div>
 
@@ -150,48 +353,116 @@ body{
 
 <div class="hero">
 
-    <h1>Smart Catering Management</h1>
+<div class="container">
 
-    <p>
-        CaterSmart helps catering businesses manage events,
-        orders, menus, staff and customers efficiently
-        in one powerful platform.
-    </p>
+<h1>Smart Catering, Perfectly Managed</h1>
 
-    <div class="hero-buttons">
-        <a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
-        <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
-    </div>
+<p>
+Deliver exceptional catering experiences.
+Manage menus, events, staff and suppliers
+with one powerful platform.
+</p>
+
+<div class="hero-buttons">
+<a href="{% url 'register' %}" class="btn btn-primary">Get Started</a>
+<a href="{% url 'login' %}" class="btn btn-outline">Login</a>
+</div>
 
 </div>
+
+</div>
+
+
+<div class="divider"><span></span></div>
 
 
 <!-- FEATURES -->
 
 <div class="features">
 
-    <div class="feature-card">
-        <h3>🍽 Menu Management</h3>
-        <p>Easily create and manage catering menus.</p>
-    </div>
+<div class="container">
 
-    <div class="feature-card">
-        <h3>📋 Event Planning</h3>
-        <p>Organize and manage customer catering events.</p>
-    </div>
+<h2>Elegant Catering Operations</h2>
 
-    <div class="feature-card">
-        <h3>👥 Staff Control</h3>
-        <p>Assign staff and manage work shifts.</p>
-    </div>
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>Menu Management</h3>
+<p>Create and organize catering menus with ease.</p>
+</div>
+
+<div class="feature-card">
+<h3>Event Planning</h3>
+<p>Plan and manage events professionally.</p>
+</div>
+
+<div class="feature-card">
+<h3>Staff Coordination</h3>
+<p>Assign staff and manage catering teams efficiently.</p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="divider"><span></span></div>
+
+
+<!-- CTA -->
+
+<div class="cta">
+
+<div class="container">
+
+<h2>Elevate Your Catering Experience</h2>
+
+<a href="{% url 'register' %}">Create Your Account</a>
+
+</div>
 
 </div>
 
 
 <!-- FOOTER -->
 
+<!-- FOOTER -->
+
 <div class="footer">
-    © 2026 CaterSmart | Catering Management System
+
+<div class="footer-container">
+
+<div>
+<h3>CaterSmart</h3>
+<p>
+A smart platform to manage catering events,
+menus, staff and suppliers efficiently.
+</p>
+</div>
+
+<div>
+<h3>Quick Links</h3>
+<p><a href="{% url 'home' %}">Home</a></p>
+<p><a href="{% url 'home' %}">Features</a></p>
+<p><a href="{% url 'login' %}">Login</a></p>
+<p><a href="{% url 'register' %}">Register</a></p>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>Email: support@catersmart.com</p>
+<p>Phone: +91 98765 43210</p>
+<p>Muvattupuzha, Kerala</p>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 CaterSmart
+</div>
+
 </div>
 
 {% endblock %}

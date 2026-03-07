@@ -159,11 +159,7 @@ path("staff/update-order/<int:order_id>/", views.update_order_status, name="upda
 path('staff/assigned-events/', views.assigned_events, name='assigned_events'),
 
 path('Admin1/send_stock_request/', views.send_stock_request, name='send_stock_request'),
-#     path('staff/', views.staff_list, name='staff_list'),
+path('forgot-password/', views.forgot_password, name='forgot_password'),
+path('reset-password/<int:uid>/<str:token>/', views.reset_password, name='reset_password'),
 
-#     # Orders
-#     path('orders/', views.order_list, name='order_list'),
-
-#     # Payments
-#     path('payments/', views.payment_list, name='payment_list'),
 ]
