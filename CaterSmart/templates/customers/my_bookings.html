@@ -1,0 +1,67 @@
+{% extends 'base1.html' %}
+
+{% block content %}
+
+<h2>My Bookings</h2>
+
+{% if bookings %}
+<table border="1" cellpadding="10" width="100%">
+    <tr>
+        <th>Event</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for booking in bookings %}
+    <tr>
+        <td>{{ booking.event.event_type }}</td>
+        <td>{{ booking.event.event_date }}</td>
+        <td>{{ booking.status }}</td>
+        <td>
+
+          
+
+    {% if booking.status == "Pending" %}
+        Waiting for approval
+
+    {% elif booking.status == "Approved" %}
+        <a href="{% url 'customize_menu' booking.id %}">
+            Customize Menu / Place Order
+        </a>
+
+    {% elif booking.status == "Completed" %}
+        
+        {% if booking.order and booking.order.payment_status != "Paid" %}
+            <a href="{% url 'make_payment' booking.order.id %}">
+                Pay Now
+            </a>
+        {% else %}
+            Payment Completed
+        {% endif %}
+
+    {% elif booking.status == "Rejected" %}
+        Rejected
+
+    {% endif %}
+    {% if booking.order.payment_status == "Paid" %}
+    <a href="{% url 'payment_receipt' booking.order.id %}">
+        View Receipt
+    </a>
+
+{% endif %}
+  {% comment %} {% if booking.order.payment_status == "Paid" %}
+    <a href="{% url 'feedback' booking.order.id %}">
+        Give Feedback
+    </a>
+    {% endif %} {% endcomment %}
+</td>
+
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No bookings found.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load form_tags %}
+{% block content %}
+
+<h2>Add New Package</h2>
+
+<style>
+.form-card {
+    max-width: 750px;
+    margin-top: 20px;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.form-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.row {
+    display: flex;
+    gap: 20px;
+}
+
+.col {
+    flex: 1;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.label {
+    font-weight: 600;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.input-box {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.textbox {
+    width: 100%;
+    padding: 10px;
+    height: 110px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+}
+
+.checkbox-container {
+    border: 1px solid #e1e1e1;
+    background: #fafafa;
+    padding: 12px;
+    border-radius: 10px;
+    max-height: 180px;
+    overflow-y: auto;
+}
+
+.save-btn {
+    background: #007bff;
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+}
+</style>
+
+<div class="form-card">
+    <div class="form-title">Create Package</div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="row">
+            <div class="col form-group">
+                <label class="label">Package Name</label>
+                {{ form.name|add_class:"input-box" }}
+            </div>
+
+            <div class="col form-group">
+                <label class="label">Category</label>
+                {{ form.category|add_class:"input-box" }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="label">Description</label>
+            {{ form.description|add_class:"textbox" }}
+        </div>
+
+        <div class="form-group">
+            <label class="label">Base Price</label>
+            {{ form.base_price|add_class:"input-box" }}
+        </div>
+
+        <div class="form-group">
+            <label class="label">Select Menu Items</label>
+            <div class="checkbox-container">
+                {{ form.menu_items }}
+            </div>
+        </div>
+
+        <button class="save-btn">Save Package</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Events</h2>
+    <a href="{% url 'create_event' %}" class="btn">+ Create Event</a>
+</div>
+<table>
+<tr>
+    <th>ID</th><th>Type</th><th>Date</th><th>Location</th>
+    <th>Guest Count</th><th>Actions</th>
+</tr>
+
+{% for e in events %}
+<tr>
+    <td>{{ e.id }}</td>
+    <td>{{ e.event_type }}</td>
+    <td>{{ e.event_date }}</td>
+    <td>{{ e.venue }}</td>
+    <td>{{ e.guest_count}}</td>
+    
+    <td>
+        <a href="{% url 'edit_event' e.id %}" class="btn">Edit</a>
+        <a href="{% url 'delete_event' e.id %}" class="btn" style="background:red;">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

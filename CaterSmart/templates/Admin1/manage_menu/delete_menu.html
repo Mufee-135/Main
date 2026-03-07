@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Delete Menu Item</h2>
+<p>Delete this menu item: <strong>{{ menu.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Confirm Delete</button>
+    <a href="{% url 'manage_menu' %}">Cancel</a>
+</form>
+{% endblock %}

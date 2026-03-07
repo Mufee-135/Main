@@ -1,0 +1,15 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<h2>Payment</h2>
+
+<p><strong>Order ID:</strong> {{ order.id }}</p>
+<p><strong>Amount:</strong> ₹{{ order.total_amount }}</p>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Pay Now</button>
+</form>
+
+{% endblock %}

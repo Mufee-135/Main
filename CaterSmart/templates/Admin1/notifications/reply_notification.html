@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Reply Notification</h2>
+</div>
+
+<div class="card">
+
+    <p><strong>From:</strong> {{ notification.sender_role|title }}</p>
+    <p><strong>Title:</strong> {{ notification.title }}</p>
+
+    <div class="message-box">
+        {{ notification.message }}
+    </div>
+
+    <hr>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Your Reply</label>
+            <textarea name="reply" rows="5" required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-success">Send Reply</button>
+        <a href="{% url 'admin_notifications' %}" class="btn btn-secondary">Back</a>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<h2>Customize Menu</h2>
+
+<p>
+  <strong>Event:</strong> {{ booking.event.event_type }} <br>
+  <strong>Date:</strong> {{ booking.event.event_date }}
+</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <h3>Select Menu Items</h3>
+
+    {% if menu_items %}
+        {% for item in menu_items %}
+            <div style="margin-bottom:8px;">
+                <input type="checkbox"
+                       name="menu_items"
+                       value="{{ item.id }}"
+                       {% if item in order.menu_items.all %}checked{% endif %}>
+                <strong>{{ item.item_name }}</strong>
+                ({{ item.category }}) – ₹{{ item.price }}
+                <br>
+                <small>{{ item.description }}</small>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No menu items available.</p>
+    {% endif %}
+
+    <br>
+    <button type="submit">Place Order</button>
+</form>
+
+
+{% endblock %}

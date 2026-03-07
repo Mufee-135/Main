@@ -1,0 +1,19 @@
+{% extends "base1.html" %}
+{% block content %}
+
+<h2>Notifications</h2>
+
+<ul>
+  {% for note in notifications %}
+    <li>
+      <strong>{{ note.title }}</strong><br>
+      {{ note.message }}<br>
+      <small>{{ note.created_at }}</small>
+    </li>
+    <hr>
+  {% empty %}
+    <li>No notifications.</li>
+  {% endfor %}
+</ul>
+
+{% endblock %}

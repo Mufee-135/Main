@@ -1,0 +1,20 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Notifications</h3>
+
+    {% for note in notifications %}
+        <div style="margin-bottom:15px;">
+            <strong>{{ note.title }}</strong>
+            <p>{{ note.message }}</p>
+            <small>{{ note.created_at }}</small>
+        </div>
+        <hr>
+    {% empty %}
+        <p>No notifications available.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

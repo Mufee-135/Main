@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+
+
+<div class="page-header">
+    <h2>Manage Users</h2>
+    <a href="{% url 'create_user' %}" class="btn">+ Create User</a>
+</div>
+
+
+<table>
+<tr>
+    <th>ID</th><th>Username</th><th>Email</th><th>Role</th><th>Actions</th>
+</tr>
+
+{% for u in users %}
+<tr>
+    <td>{{ u.id }}</td>
+    <td>{{ u.username }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.profile.role }}</td>
+    <td>
+    <div class="action-buttons">
+        <a href="{% url 'edit_user' u.id %}" class="btn">Edit</a>
+        <a href="{% url 'delete_user' u.id %}" class="btn btn-danger">Delete</a>
+    </div>
+</td>
+
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

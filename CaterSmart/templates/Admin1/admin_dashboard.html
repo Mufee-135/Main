@@ -1,0 +1,294 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CaterSmart Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, sans-serif;
+    background: #f4f7fb;
+    color: #1e293b;
+}
+
+/* ================= HERO ================= */
+
+.hero {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    padding: 50px 30px;
+    color: white;
+    position: relative;   /* added for logout positioning */
+}
+
+.hero h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.hero p {
+    margin-top: 8px;
+    opacity: 0.9;
+    font-size: 15px;
+}
+
+/* ===== Logout Button ===== */
+
+.logout-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: #dc2626;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #b91c1c;
+}
+
+/* ================= CONTAINER ================= */
+
+.container {
+    padding: 40px;
+    max-width: 1300px;
+    margin: auto;
+}
+
+/* ================= MODULE CARDS ================= */
+
+.modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 18px;
+    margin-bottom: 45px;
+}
+
+.module-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    text-align: center;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.module-card:hover {
+    transform: translateY(-6px);
+    background: #2563eb;
+    color: white;
+}
+
+.module-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* ================= STATS ================= */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-6px);
+}
+
+.stat-title {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.stat-value {
+    font-size: 34px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+/* Color variations */
+
+.stat-blue { border-left: 6px solid #2563eb; }
+.stat-green { border-left: 6px solid #16a34a; }
+.stat-orange { border-left: 6px solid #ea580c; }
+.stat-purple { border-left: 6px solid #7c3aed; }
+.stat-red { border-left: 6px solid #dc2626; }
+
+/* ================= FOOTER ================= */
+
+.footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    <h1>Welcome, Admin 👋</h1>
+    <p>Monitor operations and manage your catering system efficiently.</p>
+</div>
+
+<div class="container">
+
+    <!-- MODULES -->
+    <div class="modules">
+        <a href="{% url 'manage_users' %}" class="module-card">
+            <div class="module-icon">👤</div>
+            Users
+        </a>
+
+        <a href="{% url 'manage_menu' %}" class="module-card">
+            <div class="module-icon">🍽️</div>
+            Menu
+        </a>
+
+        <a href="{% url 'manage_events' %}" class="module-card">
+            <div class="module-icon">📅</div>
+            Events
+        </a>
+
+        <a href="{% url 'manage_orders' %}" class="module-card">
+            <div class="module-icon">🛒</div>
+            Orders
+        </a>
+
+        <a href="{% url 'manage_packages' %}" class="module-card">
+            <div class="module-icon">📦</div>
+            Packages
+        </a>
+
+        <a href="{% url 'admin_payment_history' %}" class="module-card">
+            <div class="module-icon">💳</div>
+            Billing
+        </a>
+
+        <a href="{% url 'report_generation' %}" class="module-card">
+            <div class="module-icon">📊</div>
+            Reports
+        </a>
+
+        <a href="{% url 'supplier_management' %}" class="module-card">
+            <div class="module-icon">🚚</div>
+            Suppliers
+        </a>
+
+        <a href="{% url 'staff_management' %}" class="module-card">
+            <div class="module-icon">👨‍🍳</div>
+            Staff
+        </a>
+
+        <a href="{% url 'manage_bookings' %}" class="module-card">
+            <div class="module-icon">📖</div>
+            Bookings
+        </a>
+        <a href="{% url 'send_stock_request' %}" class="module-card" >
+            <div class="module-icon">📦</div>
+            Stock Requests  
+        </a>
+        <a href="{% url 'notifications' %}" class="module-card">
+            <div class="module-icon">🔔</div>
+            Notifications
+        </a>
+
+        <a href="{% url 'manage_feedbacks' %}" class="module-card">
+            <div class="module-icon">💬</div>
+            Feedbacks
+        </a>
+
+        <a href="{% url 'admin_notifications' %}" class="module-card">
+            <div class="module-icon">🔔</div>
+            Received Notifications
+        </a>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats">
+
+        <div class="stat-card stat-blue">
+            <div class="stat-title">Total Events</div>
+            <div class="stat-value counter" data-target="{{ events.count }}">0</div>
+        </div>
+
+        <div class="stat-card stat-green">
+            <div class="stat-title">Total Bookings</div>
+            <div class="stat-value counter" data-target="{{ bookings.count }}">0</div>
+        </div>
+
+        <div class="stat-card stat-orange">
+            <div class="stat-title">Total Staff</div>
+            <div class="stat-value counter" data-target="{{ staffs.count }}">0</div>
+        </div>
+
+        <div class="stat-card stat-purple">
+            <div class="stat-title">Total Suppliers</div>
+            <div class="stat-value counter" data-target="{{ suppliers.count }}">0</div>
+        </div>
+
+        <div class="stat-card stat-red">
+            <div class="stat-title">Reports Generated</div>
+            <div class="stat-value counter" data-target="{{ reports.count }}">0</div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © 2026 CaterSmart Management System
+</div>
+
+<script>
+const counters = document.querySelectorAll('.counter');
+
+counters.forEach(counter => {
+    const updateCount = () => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / 60;
+
+        if (count < target) {
+            counter.innerText = Math.ceil(count + increment);
+            setTimeout(updateCount, 20);
+        } else {
+            counter.innerText = target;
+        }
+    };
+    updateCount();
+});
+</script>
+
+</body>
+</html>

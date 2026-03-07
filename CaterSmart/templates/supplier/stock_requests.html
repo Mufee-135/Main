@@ -1,0 +1,57 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Stock Requests</h3>
+
+    <table style="width:100%; border-collapse: collapse; margin-top:15px;">
+        <thead>
+            <tr style="background:#f1f5f9;">
+                <th style="padding:10px; text-align:left;">Item</th>
+                <th style="padding:10px; text-align:left;">Quantity</th>
+                <th style="padding:10px; text-align:left;">Status</th>
+                <th style="padding:10px; text-align:left;">Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for req in requests %}
+            <tr style="border-top:1px solid #e2e8f0;">
+                <td style="padding:10px;">{{ req.item_name }}</td>
+                <td style="padding:10px;">{{ req.quantity }}</td>
+                <td style="padding:10px;">
+                    {% if req.status == "Accepted" %}
+                        <span style="color:green; font-weight:bold;">Accepted</span>
+                    {% elif req.status == "Rejected" %}
+                        <span style="color:red; font-weight:bold;">Rejected</span>
+                    {% elif req.status == "Delivered" %}
+                        <span style="color:blue; font-weight:bold;">Delivered</span>
+                    {% else %}
+                        <span style="color:orange;">Pending</span>
+                    {% endif %}
+                </td>
+
+                <td style="padding:10px;">
+                    {% if req.status == "Delivered" %}
+                        <button disabled style="background:gray; cursor:not-allowed;">
+                            Completed
+                        </button>
+                    {% else %}
+                        <a href="{% url 'update_status' req.id %}">
+                            <button>Update</button>
+                        </a>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="padding:15px;">No stock requests found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}

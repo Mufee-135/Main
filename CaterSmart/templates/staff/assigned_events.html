@@ -1,0 +1,26 @@
+{% extends 'staff_base.html' %}
+
+{% block content %}
+
+{% if assigned_event %}
+
+<div class="card">
+    <h4>Assigned Event</h4>
+
+    <p><strong>Type:</strong> {{ assigned_event.event_type }}</p>
+    <p><strong>Date:</strong> {{ assigned_event.event_date }}</p>
+    <p><strong>Venue:</strong> {{ assigned_event.venue }}</p>
+    <p><strong>Guests:</strong> {{ assigned_event.guest_count }}</p>
+    <p><strong>Status:</strong> {{ assigned_event.status }}</p>
+</div>
+
+{% else %}
+
+<div class="card">
+    <h4>No Event Assigned</h4>
+    <p class="no-data">You have not been assigned to any event yet.</p>
+</div>
+
+{% endif %}
+
+{% endblock %}

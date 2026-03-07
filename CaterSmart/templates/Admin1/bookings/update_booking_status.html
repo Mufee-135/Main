@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Update Booking Status</h2>
+
+<p><strong>Customer:</strong> {{ booking.customer.user.username }}</p>
+<p><strong>Event:</strong> {{ booking.event.event_type }}</p>
+<p><strong>Booking Date:</strong> {{ booking.booking_date }}</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Status:</label>
+    <select name="status">
+        <option value="Pending"   {% if booking.status == "Pending" %}selected{% endif %}>Pending</option>
+        <option value="Approved"  {% if booking.status == "Approved" %}selected{% endif %}>Approved</option>
+        <option value="Rejected"  {% if booking.status == "Rejected" %}selected{% endif %}>Rejected</option>
+        <option value="Completed" {% if booking.status == "Completed" %}selected{% endif %}>Completed</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit" class="btn">Save</button>
+    <a href="{% url 'manage_bookings' %}" class="btn">Back</a>
+</form>
+
+{% endblock %}

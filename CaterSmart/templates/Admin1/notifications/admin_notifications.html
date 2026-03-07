@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Inbox</h2>
+</div>
+
+<div class="card">
+
+{% if notifications %}
+<table>
+    <thead>
+        <tr>
+            <th>From</th>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for n in notifications %}
+        <tr>
+            <td>{{ n.sender_role|title }}</td>
+            <td>{{ n.title }}</td>
+            <td>{{ n.created_at|date:"M d, Y H:i" }}</td>
+            <td>
+                {% if n.read_status %}
+                    <span class="badge badge-success">Read</span>
+                {% else %}
+                    <span class="badge badge-warning">Unread</span>
+                {% endif %}
+            </td>
+            <td>
+                <a href="{% url 'reply_notification' n.id %}" class="btn">
+                    View / Reply
+                </a>
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No notifications available.</p>
+{% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Assign Details to {{ user.username }}</h2>
+</div>
+
+<!-- Current Assignment Card -->
+{% if staff %}
+<div class="card info-card">
+    <h3>Current Assignment</h3>
+
+    <div class="info-grid">
+        <div><strong>Role:</strong> {{ staff.role }}</div>
+        <div><strong>Shift:</strong> {{ staff.shift }}</div>
+        <div><strong>Status:</strong> {{ staff.status }}</div>
+        <div>
+            <strong>Assigned Event:</strong>
+            {% if staff.assigned_event %}
+                {{ staff.assigned_event.event_type }} (ID: {{ staff.assigned_event.id }})
+            {% else %}
+                No event assigned
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="margin-top:15px;">
+        <a href="{% url 'staff_management' %}" class="btn btn-secondary">
+            Back to Staff Details
+        </a>
+    </div>
+</div>
+{% endif %}
+
+<!-- Assignment Form Card -->
+<div class="card">
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Role</label>
+            {{ form.role }}
+        </div>
+
+        <div class="form-group">
+            <label>Shift</label>
+            {{ form.shift }}
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            {{ form.status }}
+        </div>
+
+        <div class="form-group">
+            <label>Assigned Event</label>
+            {{ form.assigned_event }}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+                Save Assignment
+            </button>
+            <a href="{% url 'staff_management' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+</div>
+
+{% endblock %}

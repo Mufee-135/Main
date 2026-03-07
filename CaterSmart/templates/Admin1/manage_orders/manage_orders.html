@@ -1,0 +1,46 @@
+
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Manage Orders</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Event</th>
+        <th>Order Status</th>
+        <th>Payment Status</th>
+        <th>Total Amount</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for o in orders %}
+    <tr>
+        <td>{{ o.id }}</td>
+
+        <!-- Profile → User -->
+        <td>{{ o.customer.user.username }}</td>
+
+        <!-- Order → Booking → Event -->
+        <td>{{ o.booking.event.event_type }}</td>
+
+        <td>{{ o.order_status }}</td>
+        <td>{{ o.payment_status }}</td>
+        <td>₹ {{ o.total_amount }}</td>
+
+         <td>
+    <div class="action-buttons">
+        <a href="{% url 'edit_order' o.id %}" class="btn">Edit</a>
+        <a href="{% url 'delete_order' o.id %}" class="btn btn-danger">Delete</a>
+    </div>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="7">No orders found.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

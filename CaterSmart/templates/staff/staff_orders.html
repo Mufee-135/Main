@@ -1,0 +1,61 @@
+{% extends "staff_base.html" %}
+
+{% block content %}
+
+<div class="main-content">
+
+    <div class="header">
+        <h2>📦 Orders for Assigned Event</h2>
+    </div>
+
+    {% if assigned_event %}
+        <div class="card">
+            <h4>Event: {{ assigned_event.event_type }}</h4>
+            <div class="info"><strong>Date:</strong> {{ assigned_event.event_date }}</div>
+            <div class="info"><strong>Venue:</strong> {{ assigned_event.venue }}</div>
+        </div>
+    {% endif %}
+
+    <div class="card" style="margin-top:20px;">
+
+        {% if orders %}
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Total Amount</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order.id }}</td>
+                    <td>₹{{ order.total_amount }}</td>
+                    <td>{{ order.order_status }}</td>
+                    <td>
+                        <form method="POST" action="{% url 'update_order_status' order.id %}">
+                            {% csrf_token %}
+                            <select name="status">
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Delivered">Delivered</option>
+                            </select>
+                            <button type="submit" class="btn">Update</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {% else %}
+            <p class="no-data">No orders available for this event.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

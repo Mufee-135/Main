@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-header">
+    <h2>Manage Menu</h2>
+    <a href="{% url 'create_menu' %}" class="btn">+ Add Menu Item</a>
+</div>
+
+<table>
+<tr>
+    <th>ID</th><th>Name</th><th>Category</th><th>Price</th><th>Actions</th>
+</tr>
+
+{% for item in menu_items %}
+<tr>
+    <td>{{ item.id }}</td>
+    <td>{{ item.item_name }}</td>
+    <td>{{ item.category }}</td>
+    <td>{{ item.price }}</td>
+    <td>
+        <a href="{% url 'edit_menu' item.id %}" class="btn">Edit</a>
+        <a href="{% url 'delete_menu' item.id %}" class="btn" style="background:red;">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

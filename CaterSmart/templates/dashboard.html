@@ -1,0 +1,26 @@
+
+<h1>Welcome {{ request.user.username }}</h1>
+
+{% if request.user.profile.role == "admin" %}
+
+   <script>
+        window.location.href = "{% url 'admin_dashboard' %}";
+    </script>
+
+    {% elif request.user.profile.role == "staff" %}
+     <script>
+        window.location.href = "{% url 'staff_dashboard' %}";
+    </script> 
+
+{% elif request.user.profile.role == "customer" %}
+
+      <script>
+        window.location.href = "{% url 'customer_dashboard' %}";
+    </script> 
+    
+
+{% elif request.user.profile.role == "supplier" %}
+    <script>
+        window.location.href = "{% url 'supplier_dashboard' %}";
+    </script>
+{%endif %}

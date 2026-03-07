@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content%}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing & Payment</title>
+</head>
+<body>
+
+<h2>Billing & Payment – Admin</h2>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Customer</th>
+        <th>Order ID</th>
+        <th>Amount</th>
+        <th>Method</th>
+        <th>Status</th>
+        <th>Action</th>
+    </tr>
+
+    {% for p in payments %}
+    <tr>
+        <td>{{ p.user.username }}</td>
+        <td>{{ p.order_id }}</td>
+        <td>₹{{ p.amount }}</td>
+        <td>{{ p.payment_method }}</td>
+        <td>{{ p.status }}</td>
+        <td>
+            {% if p.status != 'Completed' %}
+                <a href="{% url 'admin_mark_payment_completed' p.id %}">
+                    Mark Completed
+                </a>
+            {% else %}
+                <a href="{% url 'admin_generate_receipt' p.id %}">
+                    Download Receipt
+                </a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
+{% endblock %}

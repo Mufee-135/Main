@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | CaterSmart</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        .box h2 {
+            text-align: center;
+        }
+        .input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+        .btn {
+            width: 100%;
+            padding: 10px;
+            background: #0077cc;
+            color: white;
+            border: none;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        .btn:hover {
+            background: #005fa3;
+        }
+        .msg {
+            color: red;
+            text-align: center;
+            margin: 5px 0;
+        }
+        .link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .link a {
+            color: #0077cc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Login</h2>
+
+    {% if messages %}
+        {% for msg in messages %}
+            <p class="msg">{{ msg }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="username" class="input" placeholder="Username" required>
+        <input type="password" name="password" class="input" placeholder="Password" required>
+
+        <button class="btn" type="submit">Login</button>
+    </form>
+
+    <div class="link">
+        <p>No account? <a href="{% url 'register' %}">Register here</a></p>
+    </div>
+</div>
+
+</body>
+</html>

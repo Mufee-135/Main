@@ -1,0 +1,23 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Inventory Monitoring</h3>
+
+    {% for item in items %}
+        <p>
+            <strong>{{ item.item_name }}</strong> — {{ item.quantity_available }} units
+
+            {% if item.quantity_available <= item.reorder_level %}
+                <span style="color:red; font-weight:bold;">
+                    (Low Stock)
+                </span>
+            {% endif %}
+        </p>
+    {% empty %}
+        <p>No inventory items found.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

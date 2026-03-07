@@ -1,0 +1,47 @@
+{% extends 'staff_base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h4>My Notifications</h4>
+
+    {% if notifications %}
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Message</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for note in notifications %}
+                <tr {% if not note.read_status %} style="background-color:#eef2ff;" {% endif %}>
+                    <td><strong>{{ note.title }}</strong></td>
+                    <td>{{ note.message }}</td>
+                    <td>{{ note.created_at|date:"M d, Y H:i" }}</td>
+                    <td>
+                        {% if note.read_status %}
+                            <span style="color:green;">Read</span>
+                        {% else %}
+                            <span style="color:red;">Unread</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    {% else %}
+
+        <p class="no-data">No notifications available.</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

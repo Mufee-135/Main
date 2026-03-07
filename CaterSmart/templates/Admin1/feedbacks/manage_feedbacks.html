@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Manage Feedbacks</h2>
+            <hr>
+
+            {% if feedbacks %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Customer</th>
+                                <th>Booking ID</th>
+                                <th>Rating</th>
+                                <th>Comments</th>
+                                <th>Feedback Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for feedback in feedbacks %}
+                                <tr>
+                                    <td>{{ feedback.customer.user.username }}</td>
+                                    <td>#{{ feedback.booking.id }}</td>
+                                    <td>
+                                        <span class="badge bg-success">
+                                            ★ {{ feedback.rating }}/5
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <small>{{ feedback.comments|truncatewords:15 }}</small>
+                                    </td>
+                                    <td>{{ feedback.feedback_date|date:"d M Y, H:i" }}</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-info" data-bs-toggle="modal" 
+                                                data-bs-target="#feedbackModal{{ feedback.id }}">
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <!-- Modal for detailed feedback view -->
+                                <div class="modal fade" id="feedbackModal{{ feedback.id }}" tabindex="-1">
+                                    <div class="modal-dialog modal-lg">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Feedback Details</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <p><strong>Customer:</strong> {{ feedback.customer.user.username }}</p>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <p><strong>Rating:</strong> 
+                                                            <span class="badge bg-success">★ {{ feedback.rating }}/5</span>
+                                                        </p>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <p><strong>Booking ID:</strong> #{{ feedback.booking.id }}</p>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <p><strong>Event Date:</strong> {{ feedback.booking.event.event_date|date:"d M Y" }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="row mb-3">
+                                                    <div class="col-md-6">
+                                                        <p><strong>Feedback Date:</strong> {{ feedback.feedback_date|date:"d M Y, H:i" }}</p>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <p><strong>Event Type:</strong> {{ feedback.booking.event.event_type }}</p>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <p><strong>Comments:</strong></p>
+                                                        <div class="alert alert-light p-3" style="border-left: 4px solid #28a745;">
+                                                            {{ feedback.comments|linebreaks }}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="alert alert-info">
+                    <h5>No feedbacks yet.</h5>
+                    <p>Feedbacks from customers will appear here once they submit them.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base1.html" %}
+{% load static %}
+
+{% block content %}
+
+<h2>Book Event</h2>
+
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+
+  <div style="margin-top:20px;">
+      <button type="submit" name="action" value="book">
+          Book Event
+      </button>
+
+      <button type="submit" name="action" value="customize">
+          Book & Customize Menu
+      </button>
+  </div>
+</form>
+
+<!-- Flatpickr CSS -->
+<link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+<!-- Flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+flatpickr("#event_date_picker", {
+    dateFormat: "Y-m-d",
+    altInput: true,
+    altFormat: "F j, Y",
+    minDate: "today",
+    allowInput: false
+});
+</script>
+
+<style>
+.flatpickr-calendar {
+    z-index: 9999 !important;
+}
+</style>
+
+{% endblock %}

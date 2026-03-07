@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="page-header">
+    <h2>Edit Order</h2>
+</div>
+
+<div class="card form-card">
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Menu Items</label>
+            {{ form.menu_items }}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-success">
+                Update Order
+            </button>
+
+            <a href="{% url 'manage_orders' %}" class="btn btn-secondary">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

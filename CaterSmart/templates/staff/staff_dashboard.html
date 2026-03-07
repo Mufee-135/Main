@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard | CaterSmart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* ===== Top Navbar ===== */
+        .topbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+
+        .topbar a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== Layout ===== */
+        .dashboard-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #0f172a;
+            color: #fff;
+            padding: 30px 20px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 25px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+            color: #fff;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h2 {
+            font-size: 22px;
+            color: #1e293b;
+        }
+
+        /* Cards */
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+        }
+
+        .card h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .info {
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* Orders Table */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .orders-table th {
+            background: #f1f5f9;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        .orders-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        .orders-table tr:hover {
+            background-color: #f9fafb;
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-right: 5px;
+        }
+
+        .no-data {
+            color: #64748b;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Navbar -->
+    <div class="topbar">
+        <h1>CaterSmart - Staff Panel</h1>
+        <div>
+            <span>Welcome, {{ request.user.username }}</span>
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+
+        <!-- Sidebar -->
+       <div class="sidebar">
+    <h3>Navigation</h3>
+
+    <a href="{% url 'staff_profile' %}">👤 Manage Profile</a>
+
+    <a href="{% url 'assigned_events' %}">📅 Assigned Events</a>
+
+    <a href="{% url 'staff_orders' %}">
+        📦 Received Orders
+        {% if total_orders > 0 %}
+            <span style="background:#2563eb;color:white;
+            padding:2px 8px;border-radius:12px;
+            font-size:12px;float:right;">
+                {{ total_orders }}
+            </span>
+        {% endif %}
+    </a>
+
+    <a href="{% url 'staff_notifications' %}">
+        🔔 Notifications
+        {% if unread_notifications > 0 %}
+            <span style="background:#ef4444;color:white;
+            padding:2px 8px;border-radius:12px;
+            font-size:12px;float:right;">
+                {{ unread_notifications }}
+            </span>
+        {% endif %}
+    </a>
+
+    <a href="{% url 'send_notifications' %}">📢 Send Notification</a>
+
+</div>
+
+        <!-- Main Content -->
+       <div class="main-content">
+
+    <div class="header">
+        <h2>Dashboard Overview</h2>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="card-container">
+
+        <div class="card">
+            <h4>📅 Assigned Event</h4>
+            {% if assigned_event %}
+                <div class="info">{{ assigned_event.event_type }}</div>
+                <div class="info">{{ assigned_event.event_date }}</div>
+            {% else %}
+                <div class="info no-data">No Event Assigned</div>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h4>📦 Total Orders</h4>
+            <div class="info" style="font-size:22px;font-weight:bold;">
+                {{ total_orders }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h4>✅ Completed Orders</h4>
+            <div class="info" style="font-size:22px;font-weight:bold;color:green;">
+                {{ completed_orders }}
+            </div>
+        </div>
+
+        <div class="card">
+            <h4>⏳ Pending Orders</h4>
+            <div class="info" style="font-size:22px;font-weight:bold;color:#f59e0b;">
+                {{ pending_orders }}
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Shift Info -->
+    <div class="card" style="margin-top:30px;">
+        <h4>👤 My Shift Details</h4>
+        <div class="info"><strong>Role:</strong> {{ staff.role }}</div>
+        <div class="info"><strong>Shift:</strong> {{ staff.shift }}</div>
+        <div class="info"><strong>Status:</strong> {{ staff.status }}</div>
+    </div>
+
+     
+        
+    </div>
+
+    </div>
+    </div>
+
+</body>
+</html>

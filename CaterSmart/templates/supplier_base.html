@@ -1,0 +1,112 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI';
+            background-color: #f4f6f9;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #1e293b;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar h2 {
+            color: white;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #cbd5e1;
+            padding: 12px 20px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: #334155;
+            color: white;
+        }
+
+        .content {
+            margin-left: 240px;
+            padding: 30px;
+        }
+
+        .topbar {
+            background: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        button {
+            padding: 8px 15px;
+            border: none;
+            background: #2563eb;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 8px;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>CaterSmart</h2>
+    <a href="{% url 'supplier_dashboard' %}">Dashboard</a>
+    <a href="{% url 'supplier_profile' %}">Profile</a>
+    <a href="{% url 'receive_stock_requests' %}">Stock Requests</a>
+    <a href="{% url 'inventory_monitoring' %}">Inventory</a>
+     <a href="{% url 'add_inventory'%}">Add Inventory</a>
+    <a href="{% url 'event_requirements' %}">Event Requirements</a>
+    <a href="{% url 'communication' %}">Communication</a>
+    <a href="{% url 'supplier_reports' %}">Reports</a>
+    <a href="{% url 'supplier_notifications' %}">Notifications</a>
+    <a href="{% url 'logout' %}">Logout</a>
+</div>
+
+<div class="content">
+
+    <div class="topbar">
+        <h3>Supplier Dashboard</h3>
+        <div>Welcome, {{ request.user.username }}</div>
+    </div>
+
+    {% block content %}
+    {% endblock %}
+
+</div>
+
+</body>
+</html>

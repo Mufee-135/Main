@@ -1,0 +1,26 @@
+{% extends "supplier_base.html" %}
+{% block content %}
+<h2>Stock Requests</h2>
+
+<table border="1">
+<tr>
+    <th>Item</th>
+    <th>Quantity</th>
+    <th>Requested By</th>
+    <th>Action</th>
+</tr>
+
+{% for req in requests %}
+<tr>
+    <td>{{ req.inventory_item.item_name }}</td>
+    <td>{{ req.requested_quantity }}</td>
+    <td>{{ req.requested_by.username }}</td>
+    <td>
+        <a href="{% url 'update_stock_request' req.id 'approve' %}">Approve</a>
+        <a href="{% url 'update_stock_request' req.id 'reject' %}">Reject</a>
+    </td>
+</tr>
+{% endfor %}
+
+</table>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Delete Supplier</h2>
+<p>Delete supplier: <strong>{{ supplier.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Delete</button>
+    <a href="{% url 'supplier_management' %}">Cancel</a>
+</form>
+{% endblock %}

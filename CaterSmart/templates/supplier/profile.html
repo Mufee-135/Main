@@ -1,0 +1,23 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Manage Profile</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Company Name</label>
+        <input type="text" name="company_name" value="{{ supplier.company_name }}">
+
+        <label>Phone</label>
+        <input type="text" name="phone" value="{{ supplier.phone }}">
+
+        <label>Address</label>
+        <textarea name="address">{{ supplier.address }}</textarea>
+
+        <button type="submit">Update Profile</button>
+    </form>
+</div>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Update Supply Status</h3>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Status</label>
+        <select name="status">
+            <option value="Pending">Pending</option>
+            <option value="Shipped">Shipped</option>
+            <option value="Delivered">Delivered</option>
+        </select>
+
+        <button type="submit">Update</button>
+    </form>
+</div>
+
+{% endblock %}

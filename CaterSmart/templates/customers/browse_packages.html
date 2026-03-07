@@ -1,0 +1,20 @@
+{%extends "base1.html" %}
+{% block content %}
+
+<h2>Browse Catering Packages</h2>
+
+{% for package in packages %}
+  <div style="border:1px solid #ccc; padding:15px; margin:10px;">
+    <h3>{{ package.name }}</h3>
+    <p>{{ package.description }}</p>
+    <p><strong>Base Price:</strong> ₹{{ package.base_price }}</p>
+
+    <a href="{% url 'book_event' %}">
+      <button>Book Event</button>
+    </a>
+  </div>
+{% empty %}
+  <p>No packages available.</p>
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Event Requirements</h3>
+
+    {% for event in events %}
+        <h4>{{ event.event_type }} — {{ event.event_date }}</h4>
+        <p>Guests: {{ event.guest_count }}</p>
+
+        <ul>
+        {% for item in event.required_items %}
+            <li>
+                {{ item.item_name }} — {{ event.guest_count }} units
+            </li>
+        {% endfor %}
+        </ul>
+
+        <hr>
+    {% empty %}
+        <p>No upcoming events.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

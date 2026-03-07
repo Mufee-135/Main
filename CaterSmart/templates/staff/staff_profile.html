@@ -1,0 +1,39 @@
+{% extends 'staff_base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h4>My Profile</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+        <div style="margin-bottom:12px;">
+            <label><strong>Role</strong></label><br>
+            <div class="form-control">{{ staff.role }}</div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label><strong>Assigned Event</strong></label><br>
+            <div class="form-control">{% if staff.assigned_event %}{{ staff.assigned_event }}{% else %}None{% endif %}</div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label><strong>Shift</strong></label><br>
+            <div class="form-control">{{ staff.shift }}</div>
+        </div>
+
+        <div style="margin-bottom:12px;">
+            <label><strong>Status</strong></label><br>
+            <div class="form-control">{{ staff.status }}</div>
+        </div>
+
+        <h4 style="margin-top:10px">Editable</h4>
+        <div style="margin-bottom:15px;">
+            {{ form.as_p }}
+        </div>
+
+        <button type="submit" class="btn">Update Profile</button>
+    </form>
+</div>
+
+{% endblock %}

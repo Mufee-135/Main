@@ -1,0 +1,65 @@
+{% comment %} {% extends 'base1.html' %} {% endcomment %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    .action-list {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .action-btn {
+        padding: 14px 22px;
+        background: #007bff;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        transition: 0.3s;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .action-btn:hover {
+        background: #0056b3;
+        transform: translateY(-2px);
+    }
+</style>
+
+<h2>Welcome, {{ user.username }} 👋</h2>
+<h3>Customer Dashboard</h3>
+
+<p>
+    Choose an action below to manage your catering services.
+</p>
+
+<!-- 🔵 CUSTOMER PROCESS ACTIONS (FULL DFD) -->
+<div class="action-list">
+
+    <a href="{% url 'browse_packages' %}" class="action-btn">
+        Browse Catering Packages
+    </a>
+
+    <a href="{% url 'browse_packages' %}" class="action-btn">
+        Book Event
+    </a>
+
+    <a href="{% url 'my_bookings' %}" class="action-btn">
+        My Bookings
+    </a>
+
+    <a href="{% url 'order_tracking' %}" class="action-btn">
+        Track Orders
+    </a>
+
+    <a href="{% url 'customer_notifications' %}" class="action-btn">
+        Notifications
+    </a>
+     <a href="{% url 'logout' %}" class="action-btn">Logout</a>
+
+</div>
+
+{% endblock %}

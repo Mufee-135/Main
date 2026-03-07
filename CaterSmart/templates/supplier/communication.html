@@ -1,0 +1,32 @@
+{% extends 'supplier_base.html' %}
+{% block content %}
+
+<div class="card">
+    <h3>Communication with Admin</h3>
+
+    <div style="margin-bottom:20px;">
+        <h4>Messages</h4>
+
+        {% for message in messages %}
+            <div style="padding:10px; border-bottom:1px solid #eee;">
+                <strong>{{ message.sender_role|title }}:</strong>
+                {{ message.message }}
+                <br>
+                <small>{{ message.created_at }}</small>
+            </div>
+        {% empty %}
+            <p>No messages yet.</p>
+        {% endfor %}
+    </div>
+
+    <h4>Send Message to Admin</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+        <textarea name="message" rows="4" placeholder="Type your message here..."></textarea>
+        <button type="submit">Send</button>
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base1.html' %}
+{% block content %}
+
+<div id="receipt-area" style="max-width:700px; margin:auto; padding:30px; border:1px solid #ccc;">
+    <h2 style="text-align:center;">Payment Receipt</h2>
+    <hr>
+
+    <p><strong>Receipt No:</strong> {{ payment.receipt_number|default:payment.id }}</p>
+    <p><strong>Date:</strong> {{ payment.payment_date|date:"d M Y, h:i A" }}</p>
+
+    <h3>Customer Details</h3>
+    <p>{{ order.customer.user.username }}</p>
+
+    <h3>Event Details</h3>
+    <p><strong>Event:</strong> {{ order.booking.event.event_type }}</p>
+    <p><strong>Date:</strong> {{ order.booking.event.event_date }}</p>
+    <p><strong>Guests:</strong> {{ order.booking.event.guest_count }}</p>
+
+    <h3>Menu Items</h3>
+    <ul>
+        {% for item in order.menu_items.all %}
+            <li>{{ item.item_name }} – ₹{{ item.price }}</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <p><strong>Payment Method:</strong> {{ payment.payment_method }}</p>
+    <h3>Total Paid: ₹{{ payment.amount }}</h3>
+
+    <p>Status: <strong style="color:green;">PAID</strong></p>
+    <hr>
+
+{% if not order.booking.feedback %}
+    <a href="{% url 'give_feedback' order.booking.id %}">
+        <button style="background:#ffc107; padding:10px 20px;">
+            ⭐ Give Feedback
+        </button>
+    </a>
+{% else %}
+    <p style="color:green;">Feedback already submitted ✔</p>
+{% endif %}
+
+</div>
+
+<br>
+
+<div style="text-align:center;">
+    <button onclick="printReceipt()">🖨 Print Receipt</button>
+    <a href="{% url 'customer_dashboard' %}">
+        <button>Back to Dashboard</button>
+    </a>
+</div>
+
+<script>
+function printReceipt() {
+    const printContents = document.getElementById('receipt-area').innerHTML;
+    const originalContents = document.body.innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+}
+</script>
+
+{% endblock %}

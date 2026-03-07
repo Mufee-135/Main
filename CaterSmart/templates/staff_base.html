@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Panel | CaterSmart</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+        }
+
+        /* Top Bar */
+        .topbar {
+            background: #1e3a8a;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h2 {
+            font-size: 20px;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        /* Layout */
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            background: #0f172a;
+            padding: 25px;
+            color: white;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 10px;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover {
+            background: #1e293b;
+            color: white;
+        }
+
+        /* Main Content */
+        .content {
+            flex: 1;
+            padding: 30px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+            margin-bottom: 20px;
+        }
+
+        h4 {
+            margin-bottom: 15px;
+            color: #1e293b;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            background: #f1f5f9;
+            padding: 10px;
+            text-align: left;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+.form-control {
+    width: 300px;
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+    </style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h2>CaterSmart - Staff Panel</h2>
+    <div>
+        Welcome, {{ request.user.username }}
+        <a href="{% url 'logout' %}">Logout</a>
+    </div>
+</div>
+
+<div class="layout">
+
+    <div class="sidebar">
+        <h3>Navigation</h3>
+        <a href="{% url 'staff_dashboard' %}">Dashboard</a>
+        <a href="{% url 'staff_profile' %}">Manage Profile</a>
+        <a href="{% url 'assigned_events' %}">Assigned Events</a>
+        <a href="{% url 'staff_orders' %}">
+        📦 Received Orders
+        {% if total_orders > 0 %}
+            <span style="background:#2563eb;color:white;
+            padding:2px 8px;border-radius:12px;
+            font-size:12px;float:right;">
+                {{ total_orders }}
+            </span>
+        {% endif %}
+    </a>
+
+    <a href="{% url 'staff_notifications' %}">
+        🔔 Notifications
+        {% if unread_notifications > 0 %}
+            <span style="background:#ef4444;color:white;
+            padding:2px 8px;border-radius:12px;
+            font-size:12px;float:right;">
+                {{ unread_notifications }}
+            </span>
+        {% endif %}
+       
+        <a href="{% url 'send_notifications' %}">Send Notification</a>
+    </div>
+
+    <div class="content">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

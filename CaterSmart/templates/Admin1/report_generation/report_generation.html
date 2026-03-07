@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Report Generation</h2>
+
+<a href="{% url 'create_report' %}" class="btn">Generate Report</a>
+
+<table>
+<tr>
+    <th>ID</th><th>Report Name</th><th>Created</th>
+</tr>
+
+{% for r in reports %}
+<tr>
+    <td>{{ r.id }}</td>
+    <td>{{ r.report_type }}</td>
+    <td>{{ r.generated_on }}</td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}

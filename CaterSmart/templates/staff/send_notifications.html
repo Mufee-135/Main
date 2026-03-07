@@ -1,0 +1,30 @@
+{% extends 'staff_base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h4>Send Notification</h4>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom:15px;">
+            <label><strong>Send To</strong></label><br>
+            {{ form.recipient }}
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label><strong>Title</strong></label><br>
+            {{ form.title }}
+        </div>
+
+        <div style="margin-bottom:15px;">
+            <label><strong>Message</strong></label><br>
+            {{ form.message }}
+        </div>
+
+        <button type="submit" class="btn">Send</button>
+    </form>
+</div>
+
+{% endblock %}
